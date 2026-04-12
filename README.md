@@ -88,7 +88,7 @@ Admin processes requests in order.
 ### Task 6 – Array of Bank Accounts
 Created an array of 3 predefined accounts and displayed them.
 
-📸 Screenshot: Task 6 output
+<img width="1339" height="477" alt="image" src="https://github.com/user-attachments/assets/884d141e-94fe-4216-9793-70d242cc8ec5" />
 
 ---
 
@@ -99,7 +99,7 @@ The project includes a menu system with:
 - ATM operations (balance check)
 - Admin operations (bill processing)
 
-📸 Screenshot: Main Menu
+<img width="880" height="424" alt="image" src="https://github.com/user-attachments/assets/17765df6-cc65-4f48-8352-8d6d536d25af" />
 
 ---
 
@@ -107,17 +107,11 @@ The project includes a menu system with:
 First, I created the BankAccount model class.  
 Then I implemented LinkedList for storing accounts.  
 After that, I added Stack for transaction history and Queue for bill processing.  
-Finally, I integrated all components into a menu-driven system.  
-During this project, I learned how different data structures work and how they are applied in real systems.
+Finally, I integrated all components into a menu-driven system.During this project, I learned how different data 
+structures work and how they are applied in real systems.
 
 ---
 
 ## Conclusion
 This assignment helped me understand the practical usage of data structures.  
 I learned how LinkedList, Stack, Queue, and Array can work together in a single application.
-
----
-
-## Notes
-- The project runs in IntelliJ IDEA.
-- Each task is separated in code and demonstrated with screenshots.
