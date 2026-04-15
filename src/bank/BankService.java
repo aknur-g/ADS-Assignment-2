@@ -26,7 +26,6 @@ public class BankService {
         }
     }
 
-    // search by username
     public BankAccount findByUsername(String username) {
 
         for (BankAccount acc : accounts) {

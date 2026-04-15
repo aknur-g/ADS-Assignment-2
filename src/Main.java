@@ -9,7 +9,7 @@ import java.util.Stack;
 public class Main {
 
     static BankService bankService = new BankService();
-    static AdminService adminService = new AdminService();
+    static AdminService adminService = new AdminService(bankService.accounts);
     static ATMService atmService = new ATMService(bankService);
 
     static Stack<String> history = new Stack<>();
@@ -22,10 +22,11 @@ public class Main {
         int choice;
 
         do {
+            System.out.println("\n Banking System");
             System.out.println("\n1. Bank");
             System.out.println("2. ATM");
             System.out.println("3. Admin");
-            System.out.println("4.   Exit");
+            System.out.println("4. Exit");
 
             choice = sc.nextInt();
             sc.nextLine();
@@ -50,8 +51,6 @@ public class Main {
         System.out.println("System closed");
     }
 
-    // ================= BANK =================
-
     static void bankMenu() {
 
         System.out.println("\n1 Add account");
@@ -63,14 +62,11 @@ public class Main {
         sc.nextLine();
 
         if (choice == 1) addAccount();
-
         if (choice == 2) {
             bankService.showAll();
-            System.out.println("All accounts displayed");
+            System.out.println("Accounts displayed");
         }
-
         if (choice == 3) deposit();
-
         if (choice == 4) withdraw();
     }
 
@@ -87,7 +83,7 @@ public class Main {
         sc.nextLine();
 
         bankService.addAccount(new BankAccount(number, username, balance));
-        System.out.println("Account added successfully");
+        System.out.println("Account added");
     }
 
     static void deposit() {
@@ -118,8 +114,6 @@ public class Main {
         System.out.println("Withdraw completed");
     }
 
-    // ================= ATM =================
-
     static void atmMenu() {
 
         System.out.print("Username: ");
@@ -129,36 +123,79 @@ public class Main {
         System.out.println("Balance checked");
     }
 
-    // ================= ADMIN =================
-
     static void adminMenu() {
 
         System.out.println("\n1 Add bill");
         System.out.println("2 Process bill");
+        System.out.println("3 Show bills");
+
+        System.out.println("4 Add request");
+        System.out.println("5 Process request");
+        System.out.println("6 Show requests");
 
         int choice = sc.nextInt();
         sc.nextLine();
 
-        if (choice == 1) {
-            System.out.print("Bill name: ");
-            String bill = sc.nextLine();
-
-            adminService.addBill(bill);
-            System.out.println("Bill added to queue");
-        }
+        if (choice == 1) addBill();
 
         if (choice == 2) {
             adminService.processBill();
             System.out.println("Bill processed");
         }
+
+        if (choice == 3) {
+            adminService.showBills();
+        }
+
+        if (choice == 4) addRequest();
+
+        if (choice == 5) {
+            adminService.processRequest();
+            System.out.println("Request processed");
+        }
+
+        if (choice == 6) {
+            adminService.showRequests();
+        }
     }
 
-    // ================= INIT =================
+    static void addBill() {
+
+        System.out.print("Bill name: ");
+        String bill = sc.nextLine();
+
+        adminService.addBill(bill);
+        System.out.println("Bill added");
+    }
+
+    static void addRequest() {
+
+        System.out.print("Username: ");
+        String username = sc.nextLine();
+
+        System.out.print("Account number: ");
+        String number = sc.nextLine();
+
+        System.out.print("Balance: ");
+        double balance = sc.nextDouble();
+        sc.nextLine();
+
+        adminService.addRequest(new BankAccount(number, username, balance));
+        System.out.println("Request submitted");
+    }
+
+    static BankAccount[] accountsArray;
 
     static void initAccounts() {
 
-        bankService.addAccount(new BankAccount("1", "Ali", 1000));
-        bankService.addAccount(new BankAccount("2", "Sara", 2000));
-        bankService.addAccount(new BankAccount("3", "John", 3000));
+        accountsArray = new BankAccount[3];
+
+        accountsArray[0] = new BankAccount("1", "Ali", 102000);
+        accountsArray[1] = new BankAccount("2", "Sara", 200000);
+        accountsArray[2] = new BankAccount("3", "John", 300000);
+
+        for (BankAccount acc : accountsArray) {
+            bankService.addAccount(acc);
+        }
     }
 }

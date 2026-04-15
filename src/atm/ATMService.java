@@ -11,7 +11,6 @@ public class ATMService {
         this.bankService = bankService;
     }
 
-    // check balance
     public void checkBalance(String username) {
 
         BankAccount acc = bankService.findByUsername(username);
@@ -23,7 +22,6 @@ public class ATMService {
         }
     }
 
-    // withdraw money (ATM operation)
     public void withdraw(String username, double amount) {
 
         BankAccount acc = bankService.findByUsername(username);
